@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+  <title>About — Mwende</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <div class="nav-container container">
+        <a class="logo" href="index.html" aria-label="Go to home"><span>MWENDE</span></a>
+
+        <div class="links" aria-label="Primary navigation">
+          <a class="link" href="index.html">Home</a>
+          <a class="link active" href="about.html">About</a>
+          <a class="link" href="skills.html">Skills</a>
+          <a class="link" href="projects.html">Projects</a>
+          <a class="link contact-btn" href="contact.html">Contact</a>
+        </div>
+
+        <button class="icon-btn hamburg" type="button" aria-label="Open menu">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="dropdown" aria-hidden="true">
+        <div class="dropdown-inner">
+          <button class="icon-btn cancel" type="button" aria-label="Close menu">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="skills.html">Skills</a>
+          <a href="projects.html">Projects</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <h2 data-aos="fade-up">About</h2>
+        <p class="lead" data-aos="fade-up" data-aos-delay="50">
+          I’m Mwende — a MERN and Python developer and a Functional Consultant. I build responsive web experiences and
+          help teams translate business needs into working systems.
+        </p>
+
+        <div class="grid two" data-aos="fade-up" data-aos-delay="100">
+          <div class="card">
+            <h3>Developer mindset</h3>
+            <ul>
+              <li>Mobile-first, responsive UI</li>
+              <li>Clean, readable code and reusable components</li>
+              <li>Performance and accessibility basics done right</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Consulting mindset</h3>
+            <ul>
+              <li>Requirements gathering and process mapping</li>
+              <li>Documentation, training, and stakeholder communication</li>
+              <li>Turning business goals into deliverables</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px" data-aos="fade-up" data-aos-delay="150">
+          <h3>Where to see my work</h3>
+          <p class="muted" style="margin-top:6px">
+            My GitHub is the best place to browse projects and code samples.
+          </p>
+          <div class="actions" style="margin-top:12px">
+            <a class="btn primary" href="projects.html">View projects</a>
+            <a class="btn ghost" href="https://github.com/mwende-dev" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> Mwende.</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init({ once: true, offset: 60, duration: 800 });
+  </script>
+  <script>
+    const menu = document.querySelector(".dropdown");
+    const openBtn = document.querySelector(".hamburg");
+    const closeBtn = document.querySelector(".cancel");
+    const menuLinks = document.querySelectorAll(".dropdown a");
+
+    function openMenu() {
+      menu.classList.add("open");
+      menu.setAttribute("aria-hidden", "false");
+      document.body.classList.add("no-scroll");
+    }
+    function closeMenu() {
+      menu.classList.remove("open");
+      menu.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("no-scroll");
+    }
+
+    openBtn?.addEventListener("click", openMenu);
+    closeBtn?.addEventListener("click", closeMenu);
+    menu?.addEventListener("click", (e) => { if (e.target === menu) closeMenu(); });
+    menuLinks.forEach((a) => a.addEventListener("click", closeMenu));
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+
+</html>
